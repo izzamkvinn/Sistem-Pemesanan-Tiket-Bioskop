@@ -29,7 +29,7 @@
 
 Aplikasi ini adalah program pemesanan tiket bioskop berbasis terminal. Di UTS, program hanya memproses satu transaksi. Di UAS, program dikembangkan agar kasir dapat mengelola data pesanan tiket: menambah, melihat, mengubah, menghapus, dan mencari menggunakan array.
 
-**Masalah yang terselesaikan:** pencatatan tiket secara manual sering salah saat antrean ramai. Kasir harus menghitung harga berdasarkan genre, biaya tambahan akhir pekan, dan diskon, sehingga mudah keliru dan antrean menjadi panjang.
+**Masalah yang terselesaikan:** pencatatan tiket secara manual sering salah saat antrean ramai. Kasir harus menghitung harga berdasarkan judul film, biaya tambahan akhir pekan, dan diskon, sehingga mudah keliru dan antrean menjadi panjang.
 
 **Pengguna:** kasir atau admin bioskop.
 
