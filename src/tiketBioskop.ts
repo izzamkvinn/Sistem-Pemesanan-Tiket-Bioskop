@@ -210,3 +210,110 @@ const daftarPemesanan: Pemesanan[] = [
     bangunPemesanan(5, "Andi Wijaya", 30, "Action", "Misi Terakhir", 2, "Weekday", true),
     bangunPemesanan(6, "Maya Putri", 19, "Horor", "Malam Jumat", 3, "Weekend", true)
 ];
+
+
+// Mencari posisi (indeks) data berdasarkan id, mengembalikan -1 jika tidak ada
+const cariIndeksById = (id: number): number => {
+    return daftarPemesanan.findIndex((p: Pemesanan): boolean => p.id === id);
+};
+
+// Membuat id baru yang unik
+const buatIdBaru = (): number => {
+    let idTerbesar = 0;
+
+    // cari id terbesar yang sudah dipakai
+    for (const p of daftarPemesanan) {
+        if (p.id > idTerbesar) {
+            idTerbesar = p.id;
+        }
+    }
+
+    // id baru = id terbesar + 1, pasti belum dipakai data lain
+    let idBaru = idTerbesar + 1;
+
+    // pengaman tambahan: ulangi jika ternyata id masih terpakai
+    while (cariIndeksById(idBaru) !== -1) {
+        idBaru += 1;
+    }
+    return idBaru;
+};
+
+// Menampilkan pesan jika data kosong, mengembalikan true bila data kosong
+const dataKosong = (): boolean => {
+    const kosong = daftarPemesanan.length === 0;
+    if (kosong) {
+        console.log("Data pemesanan masih kosong. Silakan tambah data terlebih dahulu.");
+    }
+    return kosong;
+};
+
+
+const tampilkanJudul = (): void => {
+    console.log("==========================================");
+    console.log("     SISTEM PEMESANAN TIKET BIOSKOP       ");
+    console.log("==========================================");
+};
+
+// Menampilkan daftar menu
+const tampilkanMenu = (): void => {
+    console.log("\n============== MENU UTAMA ==============");
+    console.log("1. Tambah Pemesanan   (Create)");
+    console.log("2. Lihat Semua Data   (Read)");
+    console.log("3. Lihat Detail by ID (Read)");
+    console.log("4. Ubah Pemesanan     (Update)");
+    console.log("5. Hapus Pemesanan    (Delete)");
+    console.log("6. Cari Pemesanan     (Search)");
+    console.log("0. Keluar");
+    console.log("========================================");
+};
+function tambahdata() {
+    console.log("Fitur tambah data belum diimplementasikan.");
+}
+
+async function main(): Promise<void> {
+    tampilkanJudul();
+
+    let pilihan = "";
+
+    // menu diulang terus sampai pengguna memilih 0 (keluar)
+    do {
+        tampilkanMenu();
+        pilihan = (await tanya("Pilih menu (0-6): ")).trim();
+
+        // jalankan fitur sesuai pilihan menu
+        switch (pilihan) {
+            case '1':
+                await tambahdata();
+                break;
+            case '2':
+                
+                break;
+            case '3':
+                
+                break;
+            case '4':
+                
+                break;
+            case '5':
+                
+                break;
+            case '6':
+                
+                break;
+            case '0':
+                console.log("\nTerima kasih telah menggunakan sistem ini. Sampai jumpa!");
+                break;
+            default:
+                // input menu yang tidak dikenal tidak menghentikan program
+                console.log("Error: Pilihan menu tidak valid! Masukkan angka 0-6.");
+                break;
+        }
+    } while (pilihan !== '0');
+
+    // tutup input terminal setelah keluar dari loop
+    rl.close();
+}
+
+main();
+
+
