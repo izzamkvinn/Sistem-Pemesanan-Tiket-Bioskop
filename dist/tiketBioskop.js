@@ -182,9 +182,204 @@ const tampilkanMenu = () => {
     console.log("0. Keluar");
     console.log("========================================");
 };
-function tambahdata() {
-    console.log("Fitur tambah data belum diimplementasikan.");
-}
+const inputTeks = async (label, nilaiLama) => {
+    // ulangi terus sampai pengguna memberi input yang valid
+    while (true) {
+        const petunjuk = nilaiLama !== undefined ? ` [${nilaiLama}, Enter = tetap]` : "";
+        const jawab = (await tanya(`${label}${petunjuk}: `)).trim();
+        // Enter kosong saat Update berarti memakai nilai lama
+        if (jawab === "" && nilaiLama !== undefined) {
+            return nilaiLama;
+        }
+        if (jawab === "") {
+            console.log(`Error: ${label} tidak boleh kosong!`);
+        }
+        else {
+            return jawab;
+        }
+    }
+};
+// Input angka bulat: tidak kosong, angka valid, tidak negatif, dan dalam rentang
+const inputAngka = async (label, min, maks, nilaiLama, tampilkanRentang = true) => {
+    while (true) {
+        const rentang = tampilkanRentang ? ` (${min}-${maks})` : "";
+        const petunjuk = nilaiLama !== undefined ? ` [${nilaiLama}, Enter = tetap]` : "";
+        const jawab = (await tanya(`${label}${rentang}${petunjuk}: `)).trim();
+        // Enter kosong saat Update berarti memakai nilai lama
+        if (jawab === "" && nilaiLama !== undefined) {
+            return nilaiLama;
+        }
+        // input kosong tidak diterima
+        if (jawab === "") {
+            console.log(`Error: ${label} tidak boleh kosong!`);
+            continue;
+        }
+        const angka = Number(jawab);
+        // periksa satu per satu jenis kesalahan input
+        if (isNaN(angka)) {
+            console.log("Error: Masukkan angka yang valid!");
+        }
+        else if (!Number.isInteger(angka)) {
+            console.log("Error: Angka harus berupa bilangan bulat!");
+        }
+        else if (angka < 0) {
+            console.log("Error: Angka tidak boleh negatif!");
+        }
+        else if (angka < min || angka > maks) {
+            console.log(`Error: Angka harus antara ${min} sampai ${maks}!`);
+        }
+        else {
+            return angka;
+        }
+    }
+};
+// Input ID pemesanan (dipakai oleh Read detail, Update, dan Delete)
+const inputId = async (aksi) => {
+    return inputAngka(`Masukkan ID pemesanan yang akan ${aksi}`, 1, ID_MAKSIMAL, undefined, false);
+};
+// Input Y/N, mengembalikan true untuk Y dan false untuk N
+const inputYaTidak = async (pertanyaan, nilaiLama) => {
+    while (true) {
+        const petunjuk = nilaiLama !== undefined ? ` [${nilaiLama ? "Y" : "N"}, Enter = tetap]` : "";
+        const jawab = (await tanya(`${pertanyaan} (Y/N)${petunjuk}: `)).trim().toUpperCase();
+        if (jawab === "" && nilaiLama !== undefined) {
+            return nilaiLama;
+        }
+        if (jawab === "Y") {
+            return true;
+        }
+        if (jawab === "N") {
+            return false;
+        }
+        console.log("Error: Jawab dengan Y atau N saja!");
+    }
+};
+// Input pilihan genre film dari daftar menu
+const pilihGenre = async (genreLama) => {
+    while (true) {
+        // tampilkan daftar genre beserta harganya dengan for...of
+        console.log("\nPilih Genre Film:");
+        let nomor = 1;
+        for (const g of DAFTAR_GENRE) {
+            console.log(`${nomor}. ${g} (${formatRupiah(HARGA_GENRE[g])})`);
+            nomor += 1;
+        }
+        const petunjuk = genreLama !== undefined ? ` [${genreLama}, Enter = tetap]` : "";
+        const jawab = (await tanya(`Pilihan (1/2/3)${petunjuk}: `)).trim();
+        if (jawab === "" && genreLama !== undefined) {
+            return genreLama;
+        }
+        // ubah nomor pilihan menjadi indeks array (nomor 1 = indeks 0)
+        const indeks = Number(jawab) - 1;
+        if (jawab !== "" && Number.isInteger(indeks) && indeks >= 0 && indeks < DAFTAR_GENRE.length) {
+            return DAFTAR_GENRE[indeks];
+        }
+        console.log("Error: Genre film tidak valid!");
+    }
+};
+// Input pilihan hari menonton
+const pilihHari = async (hariLama) => {
+    while (true) {
+        const petunjuk = hariLama !== undefined ? ` [${hariLama}, Enter = tetap]` : "";
+        const jawab = (await tanya(`Pilih hari menonton (1. Weekday / 2. Weekend)${petunjuk}: `)).trim();
+        if (jawab === "" && hariLama !== undefined) {
+            return hariLama;
+        }
+        else if (jawab === '1') {
+            return 'Weekday';
+        }
+        else if (jawab === '2') {
+            return 'Weekend';
+        }
+        else {
+            console.log("Error: Pilihan hari tidak valid!");
+        }
+    }
+};
+// ==========================================================================
+//  BAGIAN 5 : TAMPILAN (STRUK DAN TABEL) - dipakai oleh fitur Read & Search
+// ==========================================================================
+// Menampilkan satu pemesanan lengkap dalam bentuk struk
+const cetakStruk = (p) => {
+    console.log("\n========== STRUK TIKET ==========");
+    console.log(`ID Pemesanan   : ${p.id}`);
+    console.log(`Nama Pemesan   : ${p.namaPemesan} (${p.umur} tahun)`);
+    console.log(`Film           : ${p.judulFilm} [${p.genre}]`);
+    console.log(`Hari           : ${p.tipeHari}`);
+    console.log(`Harga/Tiket    : ${formatRupiah(p.hargaPerTiket)}`);
+    console.log(`Jumlah Tiket   : ${p.jumlahTiket}`);
+    // baris diskon hanya muncul jika pemesan mendapat diskon
+    if (p.diskon > 0) {
+        console.log(`Diskon         : ${formatRupiah(p.diskon)} (${PERSEN_DISKON}%)`);
+    }
+    console.log(`Total Bayar    : ${formatRupiah(p.totalBayar)}`);
+    console.log(`Status         : ${p.sudahBayar ? "Lunas" : "Belum dibayar"}`);
+    console.log("=================================\n");
+};
+// Menampilkan banyak data dalam bentuk tabel rapi
+const tampilkanTabel = (data) => {
+    // judul kolom
+    console.log("=".repeat(LEBAR_TABEL));
+    console.log("ID".padEnd(5) + "Nama".padEnd(16) + "Genre".padEnd(9) + "Film".padEnd(20) +
+        "Tiket".padEnd(7) + "Hari".padEnd(9) + "Total".padEnd(13) + "Status");
+    console.log("-".repeat(LEBAR_TABEL));
+    // for biasa: cetak satu baris untuk setiap data
+    for (let i = 0; i < data.length; i++) {
+        const p = data[i];
+        if (!p)
+            continue;
+        console.log(String(p.id).padEnd(5) +
+            potongTeks(p.namaPemesan, 14).padEnd(16) +
+            p.genre.padEnd(9) +
+            potongTeks(p.judulFilm, 18).padEnd(20) +
+            String(p.jumlahTiket).padEnd(7) +
+            p.tipeHari.padEnd(9) +
+            formatRupiah(p.totalBayar).padEnd(13) +
+            (p.sudahBayar ? "Lunas" : "Belum"));
+    }
+    console.log("=".repeat(LEBAR_TABEL));
+};
+// ==========================================================================
+//  BAGIAN 6 : FITUR CREATE (TAMBAH DATA)
+// ==========================================================================
+const tambahData = async () => {
+    console.log("\n--- TAMBAH PEMESANAN TIKET ---");
+    // data pemesan: nama tidak boleh kosong, umur harus angka valid
+    const nama = await inputTeks("Nama pemesan");
+    const umur = await inputAngka("Umur", 1, UMUR_MAKSIMAL);
+    // pemesan di bawah umur minimal langsung ditolak
+    if (umur < UMUR_MINIMAL) {
+        console.log(PESAN_UMUR);
+        return;
+    }
+    // pilih genre lalu periksa apakah umur pemesan memenuhi syarat genre tersebut
+    const genre = await pilihGenre();
+    const pesanKelayakan = cekKelayakan(umur, genre);
+    if (pesanKelayakan !== "") {
+        console.log(pesanKelayakan);
+        return;
+    }
+    // data film dan tiket
+    const judul = await inputTeks("Judul film");
+    const jumlah = await inputAngka("Jumlah tiket", 1, MAKS_TIKET);
+    const hari = await pilihHari();
+    const sudahBayar = await inputYaTidak("Apakah pembayaran sudah dilakukan?");
+    // susun data baru dengan id unik, lalu simpan ke array memakai push
+    const pemesananBaru = bangunPemesanan(buatIdBaru(), nama, umur, genre, judul, jumlah, hari, sudahBayar);
+    daftarPemesanan.push(pemesananBaru);
+    console.log(`\nTiket berhasil dipesan untuk hari ${hari}.`);
+    if (pemesananBaru.diskon > 0) {
+        console.log(`[!] Selamat! Anda mendapatkan diskon ${PERSEN_DISKON}% (Potongan ${formatRupiah(pemesananBaru.diskon)})`);
+    }
+    cetakStruk(pemesananBaru);
+};
+// ==========================================================================
+//  BAGIAN 7 : FITUR READ (TAMPIL SEMUA DAN DETAIL BERDASARKAN ID)
+// ==========================================================================
+// Menampilkan seluruh data dalam tabel beserta ringkasan
+const tampilkanSemuaData = () => {
+    console.log("\n--- DAFTAR SEMUA PEMESANAN ---");
+};
 async function main() {
     tampilkanJudul();
     let pilihan = "";
@@ -195,9 +390,10 @@ async function main() {
         // jalankan fitur sesuai pilihan menu
         switch (pilihan) {
             case '1':
-                await tambahdata();
+                await tambahData();
                 break;
             case '2':
+                await tampilkanSemuaData();
                 break;
             case '3':
                 break;
