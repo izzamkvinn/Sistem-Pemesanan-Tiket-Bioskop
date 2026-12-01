@@ -1,21 +1,28 @@
 {
   "name": "tiketbioskop",
   "version": "1.0.0",
-  "description": "",
+  "description": "**Kelas / Kelompok:** T1B / Kelompok 2\r **Mata Kuliah:** Pemrograman Dasar\r **Dosen Pengampu:** Salnan Ratih Asriningtias, ST., MT.\r **Link Repository:** https://github.com/izzamkvinn/Sistem-Pemesanan-Tiket-Bioskop",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/readline-sync": "^1.4.8",
-    "typescript": "^7.0.2"
+    "typescript": "^5.9.3"
   },
   "dependencies": {
     "readline-sync": "^1.4.10"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/izzamkvinn/Sistem-Pemesanan-Tiket-Bioskop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/izzamkvinn/Sistem-Pemesanan-Tiket-Bioskop/issues"
+  },
+  "homepage": "https://github.com/izzamkvinn/Sistem-Pemesanan-Tiket-Bioskop#readme"
 }
