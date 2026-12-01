@@ -17,11 +17,11 @@
 
 ## Pembagian Tugas
 
-| Anggota | Tugas Program | Tugas Dokumentasi |
-|---|---|---|
-| Vaneisha Raissa Hendriska | Menu utama, Create (input dan validasi usia, genre, jadwal), Delete | README | 
-| Kevin Izzam Muhammad | Membuat repository GitHub, Konfigurasi project, Read, Search, Update, pengelolaan repository |Dekomposisi masalah (Bab 1.2) |
-| Reni Andriani | Perhitungan harga, diskon, dan cetak struk (bagian Create), pengujian | Deskripsi masalah (Bab 1.1) |
+| Anggota | Tugas Program | 
+|---|---|
+| Vaneisha Raissa Hendriska | Struktur Data, Menu Utama, Fitur Create & Validasi | 
+| Kevin Izzam Muhammad | Setup repo, Fitur Read, Fitur Update, Flowchart |
+| Reni Andriani | Fitur Delete, Fitur Search, Integrasi Operator |
 
 ---
 
