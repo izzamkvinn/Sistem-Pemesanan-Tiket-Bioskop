@@ -1,108 +1,106 @@
-# Sistem Pembelian Tiket Bioskop "Cinema Ku" (CLI)
+# Sistem Pemesanan Tiket Bioskop (CLI)
 
-**Kelas / Kelompok:** T1B / Kelompok-2
-**Link Repository:** https://github.com/izzamkvinn/Sistem-Pemesanan-Tiket-Bioskop
+**Kelas / Kelompok:** T1B / Kelompok 2
 **Mata Kuliah:** Pemrograman Dasar
-**Tahun Akademik:** 2026/2027
+**Dosen Pengampu:** Salnan Ratih Asriningtias, ST., MT.
+**Link Repository:** https://github.com/izzamkvinn/Sistem-Pemesanan-Tiket-Bioskop
 
 ---
 
-## A. Daftar Anggota & Pembagian Tugas
+## Daftar Anggota
 
-| No. | Nama Anggota | NIM | Akun GitHub | Tugas dan Tanggung Jawab |
-|---|---|---|---|---|
-| 1 | Vaneisha Raissa Hendriska | `263140701111032` | `@vaneisharaissa` | Identifikasi entitas dan properti data, Penyusunan proposal/laporan, dokumentasi (`README.md` & draft laporan), serta pengembangan fitur **Registrasi, Login, Verifikasi Usia, Pemilihan Genre Film, dan Pemilihan Jadwal Hari**. |
-| 2 | Kevin Izzam Muhammad | `263140701111005` | `@izzamkvinn` | Pengelolaan repository GitHub, konfigurasi awal project (`.gitignore`, `tsconfig.json`, `package.json`), Penyusunan proposal/laporan, analisis permasalahan, serta pengembangan fitur **Pemilihan Jumlah Tiket, Perhitungan Harga, Diskon, dan Mencetak Struk**. |
-| 3 | Reni Andriani | `263140701111002` | `@reniandriani282628-droid` | Penyusunan proposal/laporan, Pencatatan kontribusi anggota, pengembangan fitur **Registrasi Akun, Riwayat Pemesanan, Pembatalan Pemesanan, dan Logout**, serta pengujian program. |
+| No | Nama | NIM | Akun GitHub |
+|---|---|---|---|
+| 1 | Vaneisha Raissa Hendriska | 263140700111032 | [@vaneisharaissa](https://github.com/vaneisharaissa) |
+| 2 | Kevin Izzam Muhammad | 263140701111005 | [@izzamkvinn](https://github.com/izzamkvinn) |
+| 3 | Reni Andriani | 263140701111002 | [@reniandriani282628-droid](https://github.com/reniandriani282628-droid) |
 
----
+## Pembagian Tugas
 
-## B. Proposal & Analisis Awal
-
-### 1. Tema & Deskripsi Masalah
-* **Tema:** Sistem Pembelian & Manajemen Tiket Bioskop "Cinema Ku" Berbasis Console (TypeScript).
-* **Deskripsi Masalah:** Pengelola bioskop membutuhkan aplikasi berbasis teks (*command-line*) yang praktis agar pelanggan dapat memesan tiket secara mandiri dan terstruktur. Pelanggan harus mendaftar dan login terlebih dahulu, lalu sistem memverifikasi usia agar film dengan batasan umur (misalnya genre **Horor** 17+) hanya dapat dipesan oleh pelanggan yang memenuhi syarat. Setelah memilih **genre film**, **jumlah tiket**, dan **jadwal tayang : Senin-Minggu (Weekday/Weekend)**, sistem menghitung harga serta **diskon secara otomatis**, mencetak **struk**, dan menyimpan **riwayat pemesanan** yang dapat dibatalkan jika pelanggan berubah pikiran. Dengan begitu, kesalahan hitung manual dan antrean di loket dapat dikurangi.
-
-### 2. Identifikasi Entitas & Properti Data
-
-**Entitas 1: `Akun`**
-* `username`: `string` — Nama pengguna unik untuk login
-* `password`: `string` — Kata sandi akun
-* `namaLengkap`: `string` — Nama lengkap pengguna
-* `usia`: `number` — Usia pengguna (hasil verifikasi usia)
-
-**Entitas 2: `PesananTiket`**
-* `idPesanan`: `string` — Kode unik pesanan (contoh: `ORD-001`)
-* `username`: `string` — Pemilik pesanan (relasi ke `Akun`)
-* `genreFilm`: `string` — Genre yang dipilih (`Aksi`, `Komedi`, `Animasi`, `Drama`, `Horor`)
-* `batasUsia`: `number` — Batas usia minimum genre (Animasi: 0, Komedi: 13, Aksi: 13, Drama: 13, Horor: 17)
-* `jadwal`: `string` — Jadwal tayang (`Weekday` atau `Weekend`)
-* `jumlahTiket`: `number` — Banyak tiket yang dipesan (maksimal 10)
-* `hargaPerTiket`: `number` — Harga dasar per tiket (Weekday: Rp 35.000, Weekend: Rp 50.000)
-* `subtotal`: `number` — `hargaPerTiket × jumlahTiket`
-* `diskon`: `number` — Potongan harga otomatis (lihat aturan diskon)
-* `totalBayar`: `number` — `subtotal − diskon`
-* `status`: `string` — Status pesanan (`Aktif` atau `Dibatalkan`)
-
-**Aturan Diskon Otomatis:**
-| Kondisi | Diskon |
+| Anggota | Tugas Program | 
 |---|---|
-| Jadwal **Weekday** | 10% dari subtotal |
-| Membeli **3–4 tiket** | 5% dari subtotal |
-| Membeli **≥ 5 tiket** | 10% dari subtotal |
-
-> Diskon Weekday dan diskon jumlah tiket dapat digabung (dijumlahkan persentasenya).
-
-### 3. Daftar Fitur Utama & Decomposition Awal
-1. **Registrasi Akun:** Menerima nama lengkap, usia, username, dan password; memvalidasi username belum dipakai, lalu menyimpan akun ke dalam array.
-2. **Login:** Memeriksa kecocokan username dan password; batas percobaan login maksimal 3 kali.
-3. **Verifikasi Usia:** Memeriksa `usia` akun terhadap `batasUsia` genre yang dipilih; pesanan ditolak jika usia belum mencukupi.
-4. **Pilih Genre Film:** Menampilkan menu genre beserta batas usianya, lalu memvalidasi pilihan.
-5. **Pilih Jumlah Tiket:** Menerima jumlah tiket (1–10) dengan validasi input angka.
-6. **Pilih Jadwal (Weekday/Weekend):** Menentukan harga dasar per tiket berdasarkan jadwal.
-7. **Hitung Harga Otomatis:** Menghitung `subtotal = hargaPerTiket × jumlahTiket`.
-8. **Diskon Otomatis:** Menerapkan aturan diskon pada subtotal dan menghasilkan `totalBayar`.
-9. **Cetak Struk:** Menampilkan rincian pesanan (ID, nama, genre, jadwal, jumlah, subtotal, diskon, total bayar) di console.
-10. **Riwayat Pemesanan:** Menampilkan seluruh pesanan milik akun yang sedang login beserta statusnya.
-11. **Batalkan Pesanan:** Mengubah status pesanan menjadi `Dibatalkan` berdasarkan `idPesanan` (disertai konfirmasi sebelum membatalkan).
-12. **Log out:** Mengakhiri sesi pengguna dan kembali ke menu awal (Login/Registrasi).
-
-**Alur Program (Decomposition):**
-```
-Menu Awal → Registrasi / Login
-   └─ Menu Utama (setelah login)
-        ├─ Pesan Tiket
-        │    ├─ Pilih Genre → Verifikasi Usia
-        │    ├─ Pilih Jadwal → Pilih Jumlah Tiket
-        │    ├─ Hitung Harga → Hitung Diskon
-        │    └─ Simpan Pesanan → Cetak Struk
-        ├─ Riwayat Pemesanan
-        ├─ Batalkan Pesanan
-        └─ Log out
-```
+| Vaneisha Raissa Hendriska | Struktur Data, Menu Utama, Fitur Create & Validasi | 
+| Kevin Izzam Muhammad | Setup repo, Fitur Read, Fitur Update, Flowchart |
+| Reni Andriani | Fitur Delete, Fitur Search, Integrasi Operator |
 
 ---
 
-## C. Rencana Pengembangan Project
-Pengembangan project dilakukan melalui beberapa tahapan:
-1. Persiapan repository public dan konfigurasi awal TypeScript (`.gitignore`, `tsconfig.json`, `package.json`, `src/index.ts`).
-2. Penyusunan proposal, analisis permasalahan, serta draft awal laporan (Sampul, Sub-bab 1.1, 1.2, dan rencana 3.2) di folder `docs/`.
-3. Perancangan struktur data (`interface` `Akun` dan `PesananTiket`) dan alur logika program (*decomposition*).
-4. Implementasi fitur autentikasi (Registrasi, Login, Log out) dan verifikasi usia.
-5. Implementasi fitur pemesanan (genre, jumlah, jadwal), perhitungan harga & diskon, serta cetak struk.
-6. Implementasi riwayat pemesanan dan pembatalan pesanan.
-7. Pengujian dan evaluasi program pada seluruh skenario input dan validasi.
-8. Penyusunan dokumentasi akhir dan laporan UAS.
+## Deskripsi Aplikasi
+
+Aplikasi ini adalah program pemesanan tiket bioskop berbasis terminal. Di UTS, program hanya memproses satu transaksi. Di UAS, program dikembangkan agar kasir dapat mengelola data pesanan tiket: menambah, melihat, mengubah, menghapus, dan mencari menggunakan array.
+
+**Masalah yang terselesaikan:** pencatatan tiket secara manual sering salah saat antrean ramai. Kasir harus menghitung harga berdasarkan genre, biaya tambahan akhir pekan, dan diskon, sehingga mudah keliru dan antrean menjadi panjang.
+
+**Pengguna:** kasir atau admin bioskop.
 
 ---
 
-## D. Progress Pengerjaan
+## Data yang Dikelola (Entitas Tiket)
 
-### Progress 1
-- [ ] Membuat repository GitHub dengan visibilitas **Public**.
-- [ ] Menyiapkan struktur awal project (`.gitignore`, `tsconfig.json`, `package.json`, dan `src/index.ts`).
-- [ ] Menyiapkan program `"Hello console"` di `src/index.ts` dan memastikan dapat dijalankan oleh semua anggota.
-- [ ] Setiap anggota melakukan minimal 1 *commit* menggunakan akun GitHub masing-masing.
-- [ ] Melengkapi `README.md` awal (daftar anggota, NIM, akun GitHub, dan tabel pembagian tugas).
-- [ ] Mengunggah proposal & analisis awal (tema, deskripsi masalah, entitas & properti, daftar fitur, *decomposition* awal) pada `docs/` atau `README.md`.
-- [ ] Menyimpan draft awal laporan (Halaman Sampul, Sub-bab 1.1, 1.2 awal, dan rencana tabel kontribusi 3.2) di folder `docs/` pada *branch* `main`.
+| Properti | Tipe | Keterangan |
+|---|---|---|
+| `id` | string | Kode unik tiket, contoh `TKT001` |
+| `namaPemesan` | string | Nama pembeli tiket |
+| `genre` | string | Action, Drama, atau Horor |
+| `jenisHari` | string | Weekday atau Weekend |
+| `jumlahTiket` | number | Banyak tiket yang dibeli |
+| `totalHarga` | number | Total bayar setelah diskon |
+| `dapatDiskon` | boolean | `true` jika total mencapai Rp 150.000 atau lebih |
+| `sudahBayar` | boolean | Status pembayaran, awalnya `false` dan dapat diubah lewat menu Update |
+
+**Aturan harga:**
+- Action Rp 50.000, Drama Rp 40.000, Horor Rp 45.000 per tiket
+- Weekend: tambahan Rp 15.000 per tiket
+- Diskon 10% jika total belanja mencapai Rp 150.000 atau lebih
+- Usia minimum pembeli 13 tahun
+- Total harga dihitung ulang otomatis setiap data diubah
+
+---
+
+## Fitur yang Direncanakan
+
+1. **Menu utama:** menampilkan pilihan menu 1-7, memvalidasi input ("Pilihan menu tidak valid"), dan berulang sampai pengguna memilih keluar.
+2. **Create (Pemesanan Tiket):** menambah tiket baru dengan validasi usia (minimal 13 tahun), ID unik, nama tidak kosong, genre, jumlah tiket lebih dari 0, dan jenis hari. Harga dan diskon dihitung otomatis, lalu struk dicetak. Status pembayaran awal adalah belum bayar.
+3. **Read (Daftar Tiket):** menampilkan seluruh tiket dalam bentuk tabel, atau pesan informasi jika data masih kosong.
+4. **Read by ID (Detail Tiket):** menampilkan detail satu tiket berdasarkan ID, atau pesan "ID tidak ditemukan".
+5. **Search (Pencarian Tiket):** mencari tiket berdasarkan kata kunci nama pemesan atau genre film dengan linear search.
+6. **Update (Ubah Pesanan):** mengubah genre, jumlah tiket, jenis hari, dan status pembayaran berdasarkan ID, lalu total harga dan diskon dihitung ulang.
+7. **Delete (Batal / Hapus Tiket):** menghapus tiket berdasarkan ID dengan konfirmasi Y/N.
+
+---
+
+## Progress
+
+| Progress | Tanggal | Target | Status |
+|---|---|---|---|
+| 1 | 23 Nov | Repository, pembagian tugas, proposal awal | Sedang dikerjakan |
+| 2 | 27 Nov | Flowchart, struktur data dan fungsi, kerangka menu | Belum |
+| 3 | 30 Nov | Fitur Create | Belum |
+| 4 | 2 Des | Fitur Read | Belum |
+| 5 | 4 Des | Fitur Update dan Delete | Belum |
+| 6 | 7 Des | Fitur Search | Belum |
+| 7 | 11 Des | Finalisasi program, laporan, dan README | Belum |
+
+**Yang sudah selesai di Progress 1:**
+-  Repository dibuat (Public) **selesai**
+-  Pembagian tugas ditulis di README **selesai**
+-  Proposal dan analisis awal **selesai**
+- Draf laporan di folder `docs/` **selesai**
+- Semua anggota sudah punya minimal 1 commit **selesai**
+
+**Ringkasan Capaian Progress 1:**
+- Repository Public aktif dengan struktur awal (`.gitignore`, `tsconfig.json`, `package.json`, `src/index.ts`) dan program "Hello console" dapat dijalankan semua anggota.
+- README.md awal berisi daftar anggota, akun GitHub, dan tabel pembagian tugas.
+- Proposal dan analisis awal (Bagian A) telah diunggah pada `docs/`.
+- Draft laporan (Sampul, 1.1, 1.2 awal, rencana 3.2) tersimpan di `docs/` pada branch `main`.
+
+**Tautan dokumen laporan Bagian A:** https://docs.google.com/document/d/1HWptUiUtK90lmpQoBF5mq_1dN1tpH-hY/edit?usp=sharing&ouid=117903689650903335769&rtpof=true&sd=true
+
+## Cara Menjalankan
+
+```bash
+git clone https://github.com/izzamkvinn/Sistem-Pemesanan-Tiket-Bioskop.git
+cd Sistem-Pemesanan-Tiket-Bioskop
+npm install
+npx ts-node src/index.ts
+```
