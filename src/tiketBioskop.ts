@@ -502,6 +502,39 @@ const tambahData = async (): Promise<void> => {
 // Menampilkan seluruh data dalam tabel beserta ringkasan
 const tampilkanSemuaData = (): void => {
     console.log("\n--- DAFTAR SEMUA PEMESANAN ---");
+
+    // hentikan jika belum ada data
+    if (dataKosong()) {
+        return;
+    }
+
+    tampilkanTabel(daftarPemesanan);
+
+    // ringkasan: jumlah data, total nilai, dan rata-rata (operator pembagian)
+    const totalNilai = hitungTotalNilai(daftarPemesanan);
+    const rataRata = totalNilai / daftarPemesanan.length;
+    console.log(`Jumlah data : ${daftarPemesanan.length} pemesanan`);
+    console.log(`Total nilai : ${formatRupiah(totalNilai)}`);
+    console.log(`Rata-rata   : ${formatRupiah(rataRata)} per pemesanan`);
+};
+    // Menampilkan detail satu pemesanan berdasarkan ID
+const tampilkanDetail = async (): Promise<void> => {
+    console.log("\n--- DETAIL PEMESANAN ---");
+
+    if (dataKosong()) {
+        return;
+    }
+
+    const id = await inputId("dilihat");
+
+    // find mengembalikan data yang cocok, atau undefined jika tidak ada
+    const data = daftarPemesanan.find((p: Pemesanan): boolean => p.id === id);
+
+    if (data === undefined) {
+        console.log(`Error: Data dengan ID ${id} tidak ditemukan.`);
+    } else {
+        cetakStruk(data);
+    }
 };
 
 async function main(): Promise<void> {
@@ -523,7 +556,7 @@ async function main(): Promise<void> {
                 await tampilkanSemuaData();
                 break;
             case '3':
-                
+                await tampilkanDetail();
                 break;
             case '4':
                 
