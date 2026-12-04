@@ -537,6 +537,56 @@ const tampilkanDetail = async (): Promise<void> => {
     }
 };
 
+// ==========================================================================
+//  BAGIAN 8 : FITUR UPDATE (UBAH DATA)
+// ==========================================================================
+
+const ubahData = async (): Promise<void> => {
+    console.log("\n--- UBAH DATA PEMESANAN ---");
+
+    if (dataKosong()) {
+        return;
+    }
+
+    // cari data yang akan diubah berdasarkan ID
+    const id = await inputId("diubah");
+    const indeks = cariIndeksById(id);
+    const lama = daftarPemesanan[indeks];
+
+    if (indeks === -1 || lama === undefined) {
+        console.log(`Error: Data dengan ID ${id} tidak ditemukan.`);
+        return;
+    }
+
+    // tampilkan nilai lama terlebih dahulu
+    console.log("\nData saat ini:");
+    cetakStruk(lama);
+    console.log("Isi data baru. Tekan Enter untuk melewati kolom yang tidak ingin diubah.\n");
+
+    // tiap kolom divalidasi seperti saat Create, Enter = pakai nilai lama
+    const nama = await inputTeks("Nama pemesan", lama.namaPemesan);
+    const umur = await inputAngka("Umur", 1, UMUR_MAKSIMAL, lama.umur);
+    const judulFilm = await pilihFilm(lama.judulFilm);
+    const jumlah = await inputAngka("Jumlah tiket", 1, MAKS_TIKET, lama.jumlahTiket);
+    const hari = await pilihHari(lama.tipeHari);
+    const sudahBayar = await inputYaTidak("Apakah pembayaran sudah dilakukan?", lama.sudahBayar);
+
+    // umur atau film bisa berubah, jadi kelayakan harus diperiksa ulang
+    const pesanKelayakan = cekKelayakan(umur, judulFilm);
+    if (pesanKelayakan !== "") {
+        console.log(pesanKelayakan);
+        console.log("Perubahan dibatalkan, data tidak diubah.");
+        return;
+    }
+
+    // ganti data lama dengan data baru (id tetap, harga dihitung ulang)
+    const baru = bangunPemesanan(lama.id, nama, umur, judulFilm, jumlah, hari, sudahBayar);
+    daftarPemesanan[indeks] = baru;
+
+    console.log("\nData berhasil diubah.");
+    cetakStruk(baru);
+};
+
 async function main(): Promise<void> {
     tampilkanJudul();
 
@@ -559,7 +609,7 @@ async function main(): Promise<void> {
                 await tampilkanDetail();
                 break;
             case '4':
-                
+                await ubahData();
                 break;
             case '5':
                 
