@@ -1,4 +1,3 @@
-import * as readlinesync from "readline-sync";
 
 // ========================================================================== 
 // SISTEM PEMESANAN TIKET BIOSKOP
@@ -78,7 +77,7 @@ const UMUR_MINIMAL = 0;            // umur minimal untuk memesan tiket
 const UMUR_MAKSIMAL = 80;          // batas atas umur yang masuk akal
 const MAKS_TIKET = 10;              // maksimal tiket per satu pemesanan
 const ID_MAKSIMAL = 999999;         // batas atas input ID
-const HARGA_MAKSIMAL = 100000000;   // batas atas input nominal harga
+const HARGA_MAKSIMAL = 1000000;   // batas atas input nominal harga
 const LEBAR_TABEL = 85;             // lebar garis tabel di terminal
 const PESAN_UMUR = `Maaf, usia minimum untuk memesan tiket bioskop ini adalah ${UMUR_MINIMAL} tahun.`;
 
@@ -538,13 +537,11 @@ async function main(): Promise<void> {
                 console.log("\nTerima kasih telah menggunakan sistem ini. Sampai jumpa!");
                 break;
             default:
-                // input menu yang tidak dikenal tidak menghentikan program
                 console.log("Error: Pilihan menu tidak valid! Masukkan angka 0-6.");
                 break;
         }
     } while (pilihan !== '0');
 
-    // tutup input terminal setelah keluar dari loop
     rl.close();
 }
 
