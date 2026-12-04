@@ -1,4 +1,3 @@
-import * as readlinesync from "readline-sync";
 
 // ========================================================================== 
 // SISTEM PEMESANAN TIKET BIOSKOP
@@ -78,7 +77,7 @@ const UMUR_MINIMAL = 0;            // umur minimal untuk memesan tiket
 const UMUR_MAKSIMAL = 80;          // batas atas umur yang masuk akal
 const MAKS_TIKET = 10;              // maksimal tiket per satu pemesanan
 const ID_MAKSIMAL = 999999;         // batas atas input ID
-const HARGA_MAKSIMAL = 100000000;   // batas atas input nominal harga
+const HARGA_MAKSIMAL = 1000000;   // batas atas input nominal harga
 const LEBAR_TABEL = 85;             // lebar garis tabel di terminal
 const PESAN_UMUR = `Maaf, usia minimum untuk memesan tiket bioskop ini adalah ${UMUR_MINIMAL} tahun.`;
 
@@ -537,6 +536,56 @@ const tampilkanDetail = async (): Promise<void> => {
     }
 };
 
+// ==========================================================================
+//  BAGIAN 8 : FITUR UPDATE (UBAH DATA)
+// ==========================================================================
+
+const ubahData = async (): Promise<void> => {
+    console.log("\n--- UBAH DATA PEMESANAN ---");
+
+    if (dataKosong()) {
+        return;
+    }
+
+    // cari data yang akan diubah berdasarkan ID
+    const id = await inputId("diubah");
+    const indeks = cariIndeksById(id);
+    const lama = daftarPemesanan[indeks];
+
+    if (indeks === -1 || lama === undefined) {
+        console.log(`Error: Data dengan ID ${id} tidak ditemukan.`);
+        return;
+    }
+
+    // tampilkan nilai lama terlebih dahulu
+    console.log("\nData saat ini:");
+    cetakStruk(lama);
+    console.log("Isi data baru. Tekan Enter untuk melewati kolom yang tidak ingin diubah.\n");
+
+    // tiap kolom divalidasi seperti saat Create, Enter = pakai nilai lama
+    const nama = await inputTeks("Nama pemesan", lama.namaPemesan);
+    const umur = await inputAngka("Umur", 1, UMUR_MAKSIMAL, lama.umur);
+    const judulFilm = await pilihFilm(lama.judulFilm);
+    const jumlah = await inputAngka("Jumlah tiket", 1, MAKS_TIKET, lama.jumlahTiket);
+    const hari = await pilihHari(lama.tipeHari);
+    const sudahBayar = await inputYaTidak("Apakah pembayaran sudah dilakukan?", lama.sudahBayar);
+
+    // umur atau film bisa berubah, jadi kelayakan harus diperiksa ulang
+    const pesanKelayakan = cekKelayakan(umur, judulFilm);
+    if (pesanKelayakan !== "") {
+        console.log(pesanKelayakan);
+        console.log("Perubahan dibatalkan, data tidak diubah.");
+        return;
+    }
+
+    // ganti data lama dengan data baru (id tetap, harga dihitung ulang)
+    const baru = bangunPemesanan(lama.id, nama, umur, judulFilm, jumlah, hari, sudahBayar);
+    daftarPemesanan[indeks] = baru;
+
+    console.log("\nData berhasil diubah.");
+    cetakStruk(baru);
+};
+
 async function main(): Promise<void> {
     tampilkanJudul();
 
@@ -559,7 +608,7 @@ async function main(): Promise<void> {
                 await tampilkanDetail();
                 break;
             case '4':
-                
+                await ubahData();
                 break;
             case '5':
                 
@@ -571,13 +620,11 @@ async function main(): Promise<void> {
                 console.log("\nTerima kasih telah menggunakan sistem ini. Sampai jumpa!");
                 break;
             default:
-                // input menu yang tidak dikenal tidak menghentikan program
                 console.log("Error: Pilihan menu tidak valid! Masukkan angka 0-6.");
                 break;
         }
     } while (pilihan !== '0');
 
-    // tutup input terminal setelah keluar dari loop
     rl.close();
 }
 
