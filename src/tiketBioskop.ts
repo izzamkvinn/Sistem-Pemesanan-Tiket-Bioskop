@@ -1,4 +1,3 @@
-import * as readlinesync from "readline-sync";
 
 // ========================================================================== 
 // SISTEM PEMESANAN TIKET BIOSKOP
@@ -78,7 +77,7 @@ const UMUR_MINIMAL = 0;            // umur minimal untuk memesan tiket
 const UMUR_MAKSIMAL = 80;          // batas atas umur yang masuk akal
 const MAKS_TIKET = 10;              // maksimal tiket per satu pemesanan
 const ID_MAKSIMAL = 999999;         // batas atas input ID
-const HARGA_MAKSIMAL = 100000000;   // batas atas input nominal harga
+const HARGA_MAKSIMAL = 1000000;   // batas atas input nominal harga
 const LEBAR_TABEL = 85;             // lebar garis tabel di terminal
 const PESAN_UMUR = `Maaf, usia minimum untuk memesan tiket bioskop ini adalah ${UMUR_MINIMAL} tahun.`;
 
@@ -586,6 +585,39 @@ const ubahData = async (): Promise<void> => {
     console.log("\nData berhasil diubah.");
     cetakStruk(baru);
 };
+// ==========================================================================
+//  BAGIAN 9 : FITUR DELETE (HAPUS DATA)
+// ==========================================================================
+
+const hapusData = async (): Promise<void> => {
+    console.log("\n--- HAPUS DATA PEMESANAN ---");
+
+    if (dataKosong()) {
+        return;
+    }
+
+    // cari data yang akan dihapus berdasarkan ID
+    const id = await inputId("dihapus");
+    const indeks = cariIndeksById(id);
+    const data = daftarPemesanan[indeks];
+
+    if (indeks === -1 || data === undefined) {
+        console.log(`Error: Data dengan ID ${id} tidak ditemukan.`);
+        return;
+    }
+
+    // tampilkan data lalu minta konfirmasi Y/N
+    cetakStruk(data);
+    const yakin = await inputYaTidak("Yakin ingin menghapus data ini?");
+
+    if (yakin) {
+        // splice membuang 1 data pada posisi indeks, array tetap rapat
+        daftarPemesanan.splice(indeks, 1);
+        console.log(`Data dengan ID ${id} berhasil dihapus.`);
+    } else {
+        console.log("Penghapusan dibatalkan.");
+    }
+};
 
 async function main(): Promise<void> {
     tampilkanJudul();
@@ -612,6 +644,7 @@ async function main(): Promise<void> {
                 await ubahData();
                 break;
             case '5':
+              await hapusData();
                 
                 break;
             case '6':
@@ -621,13 +654,12 @@ async function main(): Promise<void> {
                 console.log("\nTerima kasih telah menggunakan sistem ini. Sampai jumpa!");
                 break;
             default:
-                // input menu yang tidak dikenal tidak menghentikan program
                 console.log("Error: Pilihan menu tidak valid! Masukkan angka 0-6.");
                 break;
         }
     } while (pilihan !== '0');
 
-    // tutup input terminal setelah keluar dari loop
+
     rl.close();
 }
 
