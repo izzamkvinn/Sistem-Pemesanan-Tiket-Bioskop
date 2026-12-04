@@ -585,6 +585,39 @@ const ubahData = async (): Promise<void> => {
     console.log("\nData berhasil diubah.");
     cetakStruk(baru);
 };
+// ==========================================================================
+//  BAGIAN 9 : FITUR DELETE (HAPUS DATA)
+// ==========================================================================
+
+const hapusData = async (): Promise<void> => {
+    console.log("\n--- HAPUS DATA PEMESANAN ---");
+
+    if (dataKosong()) {
+        return;
+    }
+
+    // cari data yang akan dihapus berdasarkan ID
+    const id = await inputId("dihapus");
+    const indeks = cariIndeksById(id);
+    const data = daftarPemesanan[indeks];
+
+    if (indeks === -1 || data === undefined) {
+        console.log(`Error: Data dengan ID ${id} tidak ditemukan.`);
+        return;
+    }
+
+    // tampilkan data lalu minta konfirmasi Y/N
+    cetakStruk(data);
+    const yakin = await inputYaTidak("Yakin ingin menghapus data ini?");
+
+    if (yakin) {
+        // splice membuang 1 data pada posisi indeks, array tetap rapat
+        daftarPemesanan.splice(indeks, 1);
+        console.log(`Data dengan ID ${id} berhasil dihapus.`);
+    } else {
+        console.log("Penghapusan dibatalkan.");
+    }
+};
 
 async function main(): Promise<void> {
     tampilkanJudul();
@@ -611,6 +644,7 @@ async function main(): Promise<void> {
                 await ubahData();
                 break;
             case '5':
+              await hapusData();
                 
                 break;
             case '6':
@@ -624,6 +658,7 @@ async function main(): Promise<void> {
                 break;
         }
     } while (pilihan !== '0');
+
 
     rl.close();
 }
