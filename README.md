@@ -40,10 +40,10 @@ Aplikasi ini adalah program pemesanan tiket bioskop berbasis terminal. Di UTS, p
 | Progress | Tanggal | Target | Status |
 |---|---|---|---|
 | 1 | 23 Nov | Repository, pembagian tugas, proposal awal | Sudah |
-| 2 | 27 Nov | Flowchart, struktur data dan fungsi, kerangka menu | sudah |
-| 3 | 1 Nov | Fitur Create | sudah |
-| 4 | 2 Des | Fitur Read | Belum |
-| 5 | 4 Des | Fitur Update dan Delete | Belum |
+| 2 | 27 Nov | Flowchart, struktur data dan fungsi, kerangka menu | Sudah |
+| 3 | 1 Nov | Fitur Create | Sudah |
+| 4 | 2 Des | Fitur Read | Sudah |
+| 5 | 4 Des | Fitur Update dan Delete | Sudah |
 | 6 | 7 Des | Fitur Search | Belum |
 | 7 | 11 Des | Finalisasi program, laporan, dan README | Belum |
 
