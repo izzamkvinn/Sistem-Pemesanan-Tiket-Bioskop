@@ -618,6 +618,77 @@ const hapusData = async (): Promise<void> => {
         console.log("Penghapusan dibatalkan.");
     }
 };
+// ==========================================================================
+//  BAGIAN 10 : FITUR SEARCH (KATA KUNCI + FILTER)
+// ==========================================================================
+
+const cariData = async (): Promise<void> => {
+    console.log("\n--- CARI DATA PEMESANAN ---");
+
+    if (dataKosong()) {
+        return;
+    }
+
+    // kata kunci diubah ke huruf kecil agar pencarian tidak sensitif huruf besar/kecil
+    const kataKunci = (await tanya("Kata kunci nama pemesan / judul film (Enter = semua): ")).trim().toLowerCase();
+
+    // menu filter tambahan
+    console.log("\nFilter tambahan:");
+    console.log("1. Judul film");
+    console.log("2. Rentang total bayar");
+    console.log("3. Status pembayaran");
+    console.log("4. Tanpa filter tambahan");
+    const pilihanFilter = (await tanya("Pilih filter (1-4): ")).trim();
+
+    // nilai filter, awalnya tidak membatasi apa pun
+    let filmFilter: string | null = null;
+    let hargaMin = 0;
+    let hargaMaks = HARGA_MAKSIMAL;
+    let statusFilter: boolean | null = null;
+
+    switch (pilihanFilter) {
+        case '1':
+            filmFilter = await pilihFilm();
+            break;
+        case '2':
+            hargaMin = await inputAngka("Total bayar minimum (Rp)", 0, HARGA_MAKSIMAL, undefined, false);
+            hargaMaks = await inputAngka("Total bayar maksimum (Rp)", 0, HARGA_MAKSIMAL, undefined, false);
+            // batas minimum tidak boleh lebih besar dari maksimum
+            if (hargaMin > hargaMaks) {
+                console.log("Error: Batas minimum tidak boleh lebih besar dari batas maksimum!");
+                return;
+            }
+            break;
+        case '3':
+            statusFilter = await inputYaTidak("Tampilkan hanya yang sudah dibayar?");
+            break;
+        case '4':
+            // tidak ada filter tambahan, hanya kata kunci
+            break;
+        default:
+            console.log("Error: Pilihan filter tidak valid!");
+            return;
+    }
+
+    // filter menyaring data: sebuah data lolos jika cocok dengan semua kriteria
+    const hasil = daftarPemesanan.filter((p: Pemesanan): boolean => {
+        const cocokKataKunci = kataKunci === "" ||
+            p.namaPemesan.toLowerCase().includes(kataKunci) ||
+            p.judulFilm.toLowerCase().includes(kataKunci);
+        const cocokFilm = filmFilter === null || p.judulFilm === filmFilter;
+        const cocokHarga = p.totalBayar >= hargaMin && p.totalBayar <= hargaMaks;
+        const cocokStatus = statusFilter === null || p.sudahBayar === statusFilter;
+        return cocokKataKunci && cocokFilm &&cocokHarga && cocokStatus;
+    });
+
+    // tampilkan jumlah hasil, atau pesan jika tidak ada yang cocok
+    if (hasil.length === 0) {
+        console.log("Data tidak ditemukan. Coba ubah kata kunci atau filter.");
+    } else {
+        console.log(`\nDitemukan ${hasil.length} data:`);
+        tampilkanTabel(hasil);
+    }
+};
 
 async function main(): Promise<void> {
     tampilkanJudul();
@@ -644,11 +715,10 @@ async function main(): Promise<void> {
                 await ubahData();
                 break;
             case '5':
-              await hapusData();
-                
+                await hapusData();
                 break;
             case '6':
-                
+                await cariData();
                 break;
             case '0':
                 console.log("\nTerima kasih telah menggunakan sistem ini. Sampai jumpa!");
