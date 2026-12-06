@@ -44,7 +44,7 @@ Aplikasi ini adalah program pemesanan tiket bioskop berbasis terminal. Di UTS, p
 | 3 | 1 Nov | Fitur Create | Sudah |
 | 4 | 2 Des | Fitur Read | Sudah |
 | 5 | 4 Des | Fitur Update dan Delete | Sudah |
-| 6 | 7 Des | Fitur Search | Belum |
-| 7 | 11 Des | Finalisasi program, laporan, dan README | Belum |
+| 6 | 7 Des | Fitur Search | Sudah |
+| 7 | 11 Des | Finalisasi program, laporan, dan README | sudah |
 
 **Tautan dokumen laporan Bagian A:** https://docs.google.com/document/d/1HWptUiUtK90lmpQoBF5mq_1dN1tpH-hY/edit?usp=sharing&ouid=117903689650903335769&rtpof=true&sd=true
