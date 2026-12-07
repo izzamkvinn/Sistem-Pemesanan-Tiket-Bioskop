@@ -6,4 +6,3 @@ function sapaPengguna(nama: string): void {
 
 sapaPengguna("Developer");
 console.log("Hai test rai");
-// hai
