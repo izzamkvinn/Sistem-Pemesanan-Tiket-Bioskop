@@ -36,7 +36,6 @@ interface Film {
     batasUmur: number;
 }
 
-// Entitas utama: satu data pemesanan tiket beserta propertinya
 interface Pemesanan {
     id: number;             // id unik pemesanan (number)
     namaPemesan: string;    // nama pemesan (string)
@@ -86,11 +85,11 @@ const PESAN_UMUR = `Maaf, usia minimum untuk memesan tiket bioskop ini adalah ${
 //  BAGIAN 2 : FUNGSI PERHITUNGAN DAN UTILITAS
 // ==========================================================================
 
-// Mengubah angka menjadi format rupiah, contoh: 175500 -> "Rp 175.500"
+
 const formatRupiah = (angka: number): string => {
     let sisa: number = Math.round(angka);
 
-    // angka nol atau kurang dari nol langsung ditampilkan sebagai Rp 0
+    
     if (sisa <= 0) {
         return "Rp 0";
     }
@@ -101,7 +100,6 @@ const formatRupiah = (angka: number): string => {
         sisa -= kelompok;               // compound: buang 3 digit terakhir
         sisa /= 1000;                   // compound: geser ke ribuan berikutnya
 
-        // kelompok yang bukan paling depan wajib 3 digit (contoh: 5 -> 005)
         if (sisa > 0) {
             hasil = "." + String(kelompok).padStart(3, "0") + hasil;
         } else {
@@ -111,7 +109,6 @@ const formatRupiah = (angka: number): string => {
     return "Rp " + hasil;
 };
 
-// Memotong teks yang terlalu panjang supaya tabel tetap rapi
 const potongTeks = (teks: string, panjang: number): string => {
     return teks.length > panjang ? teks.slice(0, panjang - 2) + ".." : teks;
 };
