@@ -89,7 +89,6 @@ const PESAN_UMUR = `Maaf, usia minimum untuk memesan tiket bioskop ini adalah ${
 const formatRupiah = (angka: number): string => {
     let sisa: number = Math.round(angka);
 
-    
     if (sisa <= 0) {
         return "Rp 0";
     }
@@ -145,7 +144,7 @@ const bangunPemesanan = (
     tipeHari: TipeHari,
     sudahBayar: boolean
 ): Pemesanan => {
-    // hitung harga terlebih dahulu, lalu gabungkan dengan data input
+    
     const rincian = hitungRincian(judulFilm, tipeHari, jumlahTiket);
     return {
         id,
