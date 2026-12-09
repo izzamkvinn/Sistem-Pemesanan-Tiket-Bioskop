@@ -165,12 +165,12 @@ const cariFilm = (judul: string): Film | undefined => {
     return DAFTAR_FILM.find((f: Film): boolean => f.judul === judul);
 };
 
-  // Mengubah batas umur menjadi teks, contoh: 15 -> "15+", 0 -> "Semua umur"
+  
 const teksBatasUmur = (batasUmur: number): string => {
     return batasUmur > 0 ? `${batasUmur}+` : "Semua umur";
 };
-   // Memeriksa apakah pemesan boleh menonton film tertentu.
-// Mengembalikan teks pesan kesalahan, atau "" jika pemesan layak.
+   
+
 const cekKelayakan = (umur: number, judulFilm: string): string => {
     let pesan = "";
 
