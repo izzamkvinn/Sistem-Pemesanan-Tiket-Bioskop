@@ -176,9 +176,9 @@ const cekKelayakan = (umur: number, judulFilm: string): string => {
 
     const film = cariFilm(judulFilm);
 
-        if (film === undefined) {
+    if (film === undefined) {
         pesan = "Maaf, film tidak dikenal.";
-    } else 
+    } else {
         // nested tingkat 1: film memiliki batas umur (bukan untuk semua umur)
         if (film.batasUmur > 0) {
             // nested tingkat 2: umur pemesan di bawah batas umur film
