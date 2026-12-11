@@ -176,11 +176,21 @@ const cekKelayakan = (umur: number, judulFilm: string): string => {
 
     const film = cariFilm(judulFilm);
 
-    if (film === undefined) {
+        if (film === undefined) {
         pesan = "Maaf, film tidak dikenal.";
-    } else if (umur < film.batasUmur) {
-        // umur pemesan di bawah batas umur film yang dipilih
-        pesan = `Maaf, film ${film.judul} hanya untuk usia minimal ${film.batasUmur} tahun.`;
+    } else 
+        // nested tingkat 1: film memiliki batas umur (bukan untuk semua umur)
+        if (film.batasUmur > 0) {
+            // nested tingkat 2: umur pemesan di bawah batas umur film
+            if (umur < film.batasUmur) {
+                // nested tingkat 3: pesan dibedakan untuk film dewasa (17+)
+                if (film.batasUmur >= 17) {
+                    pesan = `Maaf, film ${film.judul} khusus penonton dewasa (minimal ${film.batasUmur} tahun).`;
+                } else {
+                    pesan = `Maaf, film ${film.judul} hanya untuk usia minimal ${film.batasUmur} tahun.`;
+                }
+            }
+        }
     }
 
     return pesan;
